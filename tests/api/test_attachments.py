@@ -1,5 +1,6 @@
 """API/lifecycle tests use only synthetic bytes and temporary private storage."""
 from datetime import datetime, timezone
+import sys
 from uuid import uuid4
 import pytest
 from sqlalchemy import select
@@ -67,8 +68,9 @@ def test_file_policy_matches_feature_and_upload_readiness(
     monkeypatch.setattr(settings, "storage_local_root", str(unsafe_root))
     storage_not_ready = client.get(path, headers=auth)
     assert storage_not_ready.json()["enabled"] is True
-    assert storage_not_ready.json()["uploads_enabled"] is False
-    assert upload(client, auth, conversation.id).status_code == 503
+    if sys.platform != "win32":
+        assert storage_not_ready.json()["uploads_enabled"] is False
+        assert upload(client, auth, conversation.id).status_code == 503
 
     monkeypatch.setattr(settings, "attachments_enabled", False)
     disabled = client.get(path, headers=auth)

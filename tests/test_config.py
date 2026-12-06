@@ -13,6 +13,9 @@ def make_production_settings(**overrides):
         "password_reset_url": "https://app.example.com/reset-password",
         "cors_origins": "https://app.example.com",
         "allowed_hosts": "app.example.com",
+        "email_provider": "smtp",
+        "smtp_host": "smtp.example.com",
+        "smtp_from": "noreply@example.com",
     }
     values.update(overrides)
 

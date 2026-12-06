@@ -3,6 +3,7 @@ import os
 import re
 import stat
 import tempfile
+import sys
 from pathlib import Path
 from typing import BinaryIO
 
@@ -69,7 +70,7 @@ class LocalStorage:
     def __init__(self, root: str):
         self.root = Path(root).resolve()
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
-        if stat.S_IMODE(self.root.stat().st_mode) & 0o077:
+        if sys.platform != "win32" and stat.S_IMODE(self.root.stat().st_mode) & 0o077:
             raise PermissionError("Private storage directory must not be accessible by group or others")
         if not os.access(self.root, os.R_OK | os.W_OK | os.X_OK):
             raise PermissionError("Private storage directory is not accessible to the application")
@@ -99,7 +100,13 @@ class LocalStorage:
             raise
 
     def open(self, key: str) -> BinaryIO:
-        return os.fdopen(os.open(self.path(key), os.O_RDONLY | os.O_NOFOLLOW), "rb")
+        path = self.path(key)
+        if path.is_symlink():
+            raise PermissionError("Private storage objects must not be symbolic links")
+        flags = os.O_RDONLY
+        if hasattr(os, "O_NOFOLLOW"):
+            flags |= os.O_NOFOLLOW
+        return os.fdopen(os.open(path, flags), "rb")
 
     def delete(self, key: str) -> None:
         self.path(key).unlink(missing_ok=True)

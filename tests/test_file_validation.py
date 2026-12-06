@@ -1,6 +1,7 @@
 """Pure file security checks also run with stdlib unittest, without app services."""
 import io
 import tempfile
+import sys
 import unittest
 from pathlib import Path
 from app.services.file_validation import FileRejected, safe_filename, validate_content
@@ -35,7 +36,8 @@ class FileSecurityTests(unittest.TestCase):
             writer.write(b"hello")
             writer.complete()
             with store.open(key) as f: self.assertEqual(f.read(), b"hello")
-            self.assertEqual(Path(root, key).stat().st_mode & 0o777, 0o600)
+            if sys.platform != "win32":
+                self.assertEqual(Path(root, key).stat().st_mode & 0o777, 0o600)
             duplicate = store.create(key)
             with self.assertRaises(FileExistsError):
                 duplicate.complete()
@@ -43,6 +45,8 @@ class FileSecurityTests(unittest.TestCase):
             store.delete(key); store.delete(key)
 
     def test_storage_rejects_group_or_world_accessible_roots(self):
+        if sys.platform == "win32":
+            self.skipTest("POSIX group/world mode bits are not available on Windows")
         with tempfile.TemporaryDirectory() as root:
             Path(root).chmod(0o755)
             with self.assertRaises(PermissionError):
@@ -142,6 +146,8 @@ class FileSecurityTests(unittest.TestCase):
             self.assertFalse(list(Path(root).glob(".staging-*")))
 
     def test_storage_does_not_follow_object_symlinks(self):
+        if sys.platform == "win32":
+            self.skipTest("Creating symlinks requires elevated Windows privileges")
         with tempfile.TemporaryDirectory() as root:
             outside = Path(root, "outside.txt"); outside.write_text("private")
             Path(root, "a" * 32).symlink_to(outside)

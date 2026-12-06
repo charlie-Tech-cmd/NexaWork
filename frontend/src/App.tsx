@@ -37,6 +37,9 @@ const Announcements = lazy(() =>
     default: module.Announcements,
   })),
 );
+const Roadmap = lazy(() =>
+  import("./Roadmap").then((module) => ({ default: module.Roadmap })),
+);
 const navigation: { id: string; label: string; icon: IconName }[] = [
   { id: "overview", label: "Overview", icon: "overview" },
   { id: "messages", label: "Messages", icon: "message" },
@@ -45,6 +48,10 @@ const navigation: { id: string; label: string; icon: IconName }[] = [
   { id: "people", label: "People", icon: "people" },
   { id: "structure", label: "Organization", icon: "structure" },
   { id: "roles", label: "Roles & access", icon: "shield" },
+  { id: "meetings", label: "Meetings", icon: "overview" },
+  { id: "notifications", label: "Notifications", icon: "overview" },
+  { id: "search", label: "Search", icon: "overview" },
+  { id: "assistant", label: "NexaWork Assistant", icon: "overview" },
   { id: "settings", label: "Settings", icon: "settings" },
 ];
 function Overview({
@@ -339,6 +346,7 @@ function Workspace({
     session.mode === "admin"
       ? [
           ...workspaceNavigation,
+          { id: "audit", label: "Audit log", icon: "shield" as const },
           { id: "onboarding", label: "Onboarding", icon: "people" as const },
         ]
       : workspaceNavigation;
@@ -507,6 +515,27 @@ function Workspace({
                     fallback={<p role="status">Opening announcements…</p>}
                   >
                     <Announcements session={session} signOut={signOut} />
+                  </Suspense>
+                )}
+                {[
+                  "meetings",
+                  "notifications",
+                  "search",
+                  "assistant",
+                  "audit",
+                ].includes(page) && (
+                  <Suspense fallback={<p role="status">Opening workspace…</p>}>
+                    <Roadmap
+                      mode={
+                        page as
+                          | "meetings"
+                          | "notifications"
+                          | "search"
+                          | "assistant"
+                          | "audit"
+                      }
+                      call={call}
+                    />
                   </Suspense>
                 )}
                 {page === "people" && <Directory call={call} />}{" "}

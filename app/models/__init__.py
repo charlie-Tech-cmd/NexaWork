@@ -43,3 +43,6 @@ __all__ = [
     "OrganizationRegistrationCode",
 ]
 from app.models.attachment import Attachment
+from app.models.notification import Notification
+from app.models.meeting import Meeting, MeetingParticipant
+from app.models.ai import AIConversation, AIMessage, AIKnowledgeSource

@@ -22,6 +22,9 @@ from app.api.routes.messaging import router as messaging_router
 from app.api.routes.attachments import router as attachments_router
 from app.api.routes.channels import router as channels_router
 from app.api.routes.announcements import router as announcements_router
+from app.api.routes.roadmap import router as roadmap_router
+from app.api.routes.search import router as search_router
+from app.api.routes.realtime import router as realtime_router
 from app.core.config import settings
 from app.core.logging import configure_logging
 from app.core.middleware import (
@@ -83,4 +86,7 @@ app.include_router(permissions_router)
 app.include_router(user_roles_router)
 app.include_router(users_router)
 app.include_router(admin_router)
+app.include_router(roadmap_router)
+app.include_router(search_router)
+app.include_router(realtime_router)
 

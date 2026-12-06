@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import sys
 
 spec = importlib.util.spec_from_file_location(
     "install_agent_skills", Path(__file__).resolve().parents[2] / "scripts/install_agent_skills.py"
@@ -75,6 +76,8 @@ class InstallerTests(unittest.TestCase):
         self.assertFalse((self.root / ".agents/skills").exists())
 
     def test_symlink_destination_is_rejected(self):
+        if sys.platform == "win32":
+            self.skipTest("Creating directory symlinks requires elevated Windows privileges")
         (self.root / ".agents/skills").symlink_to(self.sources, target_is_directory=True)
         with self.assertRaises(ValueError):
             self.run_install()

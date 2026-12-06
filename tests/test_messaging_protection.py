@@ -27,6 +27,9 @@ def production(**changes):
         password_reset_url="https://app.example.invalid/reset",
         cors_origins="https://app.example.invalid",
         allowed_hosts="api.example.invalid",
+        email_provider="smtp",
+        smtp_host="smtp.example.invalid",
+        smtp_from="noreply@example.invalid",
     )
     values.update(changes)
     return Settings(**values)

@@ -1,4 +1,4 @@
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Literal
 from urllib.parse import urlsplit
 
@@ -62,6 +62,13 @@ class Settings(BaseSettings):
 
     password_reset_token_expire_minutes: int = Field(default=30, gt=0)
     password_reset_url: str = "http://localhost:3000/reset-password"
+    email_provider: Literal["fake", "smtp"] = "fake"
+    smtp_host: str = ""
+    smtp_port: int = Field(default=587, ge=1, le=65535)
+    smtp_username: str = ""
+    smtp_password: str = ""
+    smtp_from: str = ""
+    smtp_use_tls: bool = True
 
     db_host: str = "localhost"
     db_port: int = 5432
@@ -93,13 +100,24 @@ class Settings(BaseSettings):
         errors = []
         if self.allow_unscanned_development_files:
             errors.append("Unscanned file bypass is forbidden in production")
+        if self.email_provider == "fake":
+            errors.append("Production email delivery must use the SMTP provider")
+        if self.email_provider == "smtp" and (
+            not self.smtp_host.strip()
+            or not self.smtp_from.strip()
+        ):
+            errors.append("SMTP_HOST and SMTP_FROM are required in production")
         if self.attachments_enabled and (
             not self.persistent_local_storage
             or not self.file_scan_host.strip()
             or not self.messaging_rate_limits_enabled
         ):
             errors.append("Production files require persistent storage acknowledgement, scanner and rate limits")
-        if self.attachments_enabled and not Path(self.storage_local_root).is_absolute():
+        storage_path = self.storage_local_root
+        if self.attachments_enabled and not (
+            PurePosixPath(storage_path).is_absolute()
+            or PureWindowsPath(storage_path).is_absolute()
+        ):
             errors.append("STORAGE_LOCAL_ROOT must be an absolute path in production")
 
         if self.db_host.strip().lower() in {

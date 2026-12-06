@@ -6,152 +6,152 @@
       "commit": "dc3e9278e974c5507557b31a7868223d1a7dabd2",
       "files": {
         "CHANGELOG.md": {
-          "sha256": "3c7b7d1c8bebcd22423741eb522835e01785bef900a56afba914ae48dc86046b",
+          "sha256": "87bce88a1098f2893cb9216258dd9155e11f02dd93e93c8fbaef9796cc20d681",
           "executable": false
         },
         "CONTRIBUTING.md": {
-          "sha256": "6ca84c1d3308dc62956988f760483386d6cdaad75538fe2ed989dd8b0b083dfd",
+          "sha256": "b9fdbdaa4a9de8348c0c8c65df1984d0317aa12d86f19aeaed5a42ef448091da",
           "executable": false
         },
         "LICENSE": {
-          "sha256": "ba724c955c218fadd36a9c8fd0f4c533c4eb2f3fb5b5ebb0c71fed6881144eb8",
+          "sha256": "aa98c5f3b245d749d228dc3d5a94d5f00b02672e1a4c04092ce075960845519a",
           "executable": false
         },
         "MANIFEST.sha256": {
-          "sha256": "2f144d162424b60822b38d3b592ee8d5e1744e9c83959d132eaa30043ceebb60",
+          "sha256": "c7da14a6e5077c283ddbdc13347a4d7c35aa5ea6fa8ff50005c622407715f7b7",
           "executable": false
         },
         "README.md": {
-          "sha256": "1b2c5ea6ff9305faca2d5005caa3622c52e15697bcc9187523c06c5c44788ec7",
+          "sha256": "03f5b570b6fa6009b3ae17e81f1aff3f7039e0c8c0c9fbc04d1f8a5265e0b0b8",
           "executable": false
         },
         "SECURITY.md": {
-          "sha256": "cf3f099302fb546c4eabcb756ed6ece750025c2c9618c2959d4ad68880acb6bb",
+          "sha256": "c5931624fb8d8ad59ed96d3aa3138c8b90f8037d1271a750fee3c6ee6a700cd2",
           "executable": false
         },
         "SKILL.md": {
-          "sha256": "14f2c2faeff4242e420313252eb2530a1568c32e686c91a8c2b0e508ebb92d65",
+          "sha256": "09e7e61e782fb5a7bac7d55a98d120ad0fb1297130a562f57c5b065a8b9668bf",
           "executable": false
         },
         "VERSION": {
-          "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+          "sha256": "4ca8bbd3c595ee306226c6996b32b8d47a900217c55a7ed0cfc868ee444f34f1",
           "executable": false
         },
         "assets/templates/adr.md": {
-          "sha256": "1ba8d921fa4aa1a08442593795e0578d29b320294a24c62a8458af078e134061",
+          "sha256": "b008b89762e78c22a4b9016878074757a1894058e8d362100a4a6cfc8e8e8c21",
           "executable": false
         },
         "assets/templates/implementation.md": {
-          "sha256": "db57b8492605f88a9912c62983ab367d61bf4216fd9035788369e1c7d11f9f1a",
+          "sha256": "3c238877ce14f70f594ec0aee853a3447239a7f290a510e9bfa2807123dc0122",
           "executable": false
         },
         "assets/templates/plan.md": {
-          "sha256": "8cdce49100f534703f4d5994cbbec05426e209bb308c9aff374a73e0a4975c2c",
+          "sha256": "f99baec09e1eb0eeeb525c4cb5acf3600c4778a8932c8850a8b75419d6a29106",
           "executable": false
         },
         "assets/templates/release.md": {
-          "sha256": "08d5ff56457a4bcea865b4d490b1aa7c959f1db6e3ca24409c07ea4c38959189",
+          "sha256": "d7b752c76f93fe08cba76ed56417f5d490b7c619cb93a8df2a1545375c5d675f",
           "executable": false
         },
         "assets/templates/research.md": {
-          "sha256": "2745ef5cdf18c847c5dced66f00f90e17e9947afced5626bd12767bb1fc8854f",
+          "sha256": "e47d22170ba0fb5dbd8323175dc1953bad1ae7bbf86b00a20303e6071d78c2fd",
           "executable": false
         },
         "assets/templates/runbook.md": {
-          "sha256": "b9edefbfa26738d6539db46c7e4d7d68edb3ee3733eaa71f88369af83c5893ec",
+          "sha256": "668e9ea3c3b3e7058f97b8a11b4e7e7adf635b2b07160c5547bd52cc4c3b9035",
           "executable": false
         },
         "assets/templates/threat-model.md": {
-          "sha256": "d4dd8cf2aca866b40a526573156ce7e50c17af693dfd3d431cf63afcdfd9945b",
+          "sha256": "43ff20841dc3a29042a015b8ef4b41946ab22aa802a22c6a013179dbce86ce7d",
           "executable": false
         },
         "assets/templates/traceability.csv": {
-          "sha256": "06f9ccb10086ea9875afa2a04442cfa8bb647ccbf9e876349f83ccb8c7c7b494",
+          "sha256": "d15fde05a95cfbe3131bd14e862ce09a8c27ed00897cef9cc23b6019b5724f80",
           "executable": false
         },
         "examples/ci-gate-example.yml": {
-          "sha256": "56d7f82af3e196710c26bd4cc84b094bcf05070b1715307e6480e7fa63a3929d",
+          "sha256": "d77afa1c4dc116070fc060ba9ef87722ef461c70311b37173235dd2c98a98085",
           "executable": false
         },
         "examples/evaluation-scenarios.md": {
-          "sha256": "cf9e3888b7078c5d9136e74975c021f0e9d67fa8d3ee1643e9139ec0d72cdf02",
+          "sha256": "2b52146857b5f57e5f185b5c682e36be77b6c9312d6676bd03f045c7780c228a",
           "executable": false
         },
         "references/ai-agent-systems.md": {
-          "sha256": "e38dca52a1ed1c1c28e4d10212f25ecacec83b695903d6a44b9b5bfa1727c528",
+          "sha256": "f1bd1fad7beb05dd69931bbc13a784c85c1a8d985ed168453eed3e933ee5788c",
           "executable": false
         },
         "references/architecture-decisions.md": {
-          "sha256": "a1b441c5bedd91b1f4e34f9fff35d1fc86578a88e8c3288fa3704b90fe52e732",
+          "sha256": "4108cc52835069fe139f6ed4984403531966f858ef4d8a350a5d35fe923c2d2f",
           "executable": false
         },
         "references/data-api-migrations.md": {
-          "sha256": "d37e664f468957ba0c7f037b9e985f3644bba3c9a537f2dd67c1b392ee85a67c",
+          "sha256": "44dcd25bb50278936d9c786c0efee461a745ebba797ce2bc31c469f3522e5bb8",
           "executable": false
         },
         "references/evidence-and-sources.md": {
-          "sha256": "32511a2e350526be7899546ff1dc0dc6163bf0ec94e1eea3695c0ad253acdbc2",
+          "sha256": "9c56135c9e5fe34fce7d0d642ed7d2b2cffce3eda16024610c33785cfc755159",
           "executable": false
         },
         "references/exceptions-and-recovery.md": {
-          "sha256": "2f11bf69d89f6e6e07dc93285c53d713880e9d91c5c35fa57c9a2417d8a0634a",
+          "sha256": "5cb3ac4167a70609df34730ec559885dfdf7b9e6e12ec609e840bbdd4d9e832b",
           "executable": false
         },
         "references/frontend-ux-accessibility.md": {
-          "sha256": "e81a32d50bf2d18d6ce79c67360c6be06d1f282ee1a57736e002a9871dd509c0",
+          "sha256": "22b12f5986e5dc7168ce27d06541ddfe36bdb08c0963d6e3108a3300e61ce437",
           "executable": false
         },
         "references/gates.json": {
-          "sha256": "8357f4d2eed1991411c571de6f5073bcee49e67f2536d23165f5087b9b7682c9",
+          "sha256": "6f759268151ad4da63fc24bcff4d1d81942c702c2fa9dca07a80dd0af514ed8e",
           "executable": false
         },
         "references/implementation-playbook.md": {
-          "sha256": "1c932e04203cea0e97a3497c1e38b127b3c8b2ea8406c20b97f6474079b75dc0",
+          "sha256": "3bafc9ecd2a29e71c5b2ed1bea77fd7025b05a79978fef5bb7dd39b7f8f6b0ab",
           "executable": false
         },
         "references/operating-contract.md": {
-          "sha256": "a61c38cccd9a1fb10ba4ae368ffda920bdb9676968dbde00c6a16418b07d3004",
+          "sha256": "d14a7c00a1e62fa7cbb4dfd63de6e459fbb91102107925e190028513a6c0073e",
           "executable": false
         },
         "references/planning-playbook.md": {
-          "sha256": "ff15a1a58629909816d712d0afcaf871cd6bc6f14b6d3847845c7e4e431fb883",
+          "sha256": "889c18e384173be7cfa0ffa731851bbd9f880f4d7fe1a3bb6d6bf6aadf028ac8",
           "executable": false
         },
         "references/reliability-operations.md": {
-          "sha256": "c8edcf4b6fa6bd26ea6c537c11cbf45f18602b740d07484c92d75f416df6eac9",
+          "sha256": "1e2b3fc0fad8affa189085cb98e162e64384a740a1a0f7b60523c336bba7c164",
           "executable": false
         },
         "references/research-playbook.md": {
-          "sha256": "f1c7f391ec35bf82499a7422d91311376d015e4f10284ba6604d8361ee71ff2b",
+          "sha256": "d98e9425f4c3dbedb220442e19ef50bdcce5c739289a15839c702f0e859e4618",
           "executable": false
         },
         "references/review-scorecard.md": {
-          "sha256": "f456eba1c53b14671436d9231599527f4890c9a3ff50e56b25d52e1c4630e20d",
+          "sha256": "50e9af9ce2243c9b82a10cc743755b909dd02a2e59e484abe388473a1bd43943",
           "executable": false
         },
         "references/security-privacy.md": {
-          "sha256": "9f8a82c2f88d26f502adb617d4dee3581502180d6514e7dd9623578a04f40309",
+          "sha256": "f9b9e1ff387831ee16affdee95f2bd5a38a5bef04f53add723027f4cfc0c48ec",
           "executable": false
         },
         "references/stack-profiles.md": {
-          "sha256": "d57af1774c8a903cf88923cf5d8aa41f8124facdb631a31e3ca72d257ed1c4e8",
+          "sha256": "c047c3c19bbd3b551032b74c6bce9bbafc723c58d42e5ca24d0ff5d271d65f85",
           "executable": false
         },
         "references/testing-verification.md": {
-          "sha256": "9d3dd555be2f4f97dd22fb4bbe417d4466eb53885aa9fb410cf02d3f35af8319",
+          "sha256": "25653fc285eafadeecbd62414f150448fa1dc31ff15667540516259320ddfcc3",
           "executable": false
         },
         "scripts/rpi.py": {
-          "sha256": "3b402466c2ff5d57826b615d53490e38d08e037583fe5f55c64cbe47d17a2634",
-          "executable": true
+          "sha256": "a84532295c54d1c2c57c7a2c012aab63c1ec8b25f1acc7752d6d34773a005369",
+          "executable": false
         },
         "scripts/test_rpi.py": {
-          "sha256": "058377bc98efacfb23a02ef97828f218b792928abe3071dc61feade14ba88ef0",
+          "sha256": "5f639c8419479d8c388f8de604266d0b489671c9e32ac1542ebe818d91012c44",
           "executable": false
         },
         "scripts/validate_skill.py": {
-          "sha256": "c7ae5bb78167748eb6e2456188d5cb4cec165e2befb7c93a927329bec52bef77",
-          "executable": true
+          "sha256": "9ed5e4350cb7068e09dabae0632d440f9fba626c40f89bd047b906e6a9346e33",
+          "executable": false
         }
       }
     },
@@ -160,123 +160,123 @@
       "commit": "da70c1ca8869c10f0cf3e64ad90abf324a37da6a",
       "files": {
         "LICENSE": {
-          "sha256": "c76639b7d795ddfc49ac7e9b4620e192b531f5e0cf6e3c18321595cbaec676ca",
+          "sha256": "068c36cc3cec560d968a330cf6f610375e6ca019e18ddf140824213e6906e82c",
           "executable": false
         },
         "README.md": {
-          "sha256": "cea13446ff95c9b4d589addbde1920c90271e71aa8cedd182c6154ceaa2d6c6f",
+          "sha256": "16e522d7c6f2f7219a94de07ca7cef8ad8bd485ef9a105c548e4c30e97243510",
           "executable": false
         },
         "SKILL.md": {
-          "sha256": "5561daf1053c4adb1550502e09ec13177489c694cfcc8259e444939e02da7153",
+          "sha256": "762df0b6c4e334afc898be09a9b7390f06df0c06d58301026db57090bbea0adb",
           "executable": false
         },
         "assets/templates/DESIGN-DECISIONS.md": {
-          "sha256": "6482962f1a614b236bbd22d326eea04c91e31ccfb5855e3bae3026a00337057d",
+          "sha256": "29cada2b78de2c3e53ae7d53614b356d0fb4adf53299e17113c621063b90f143",
           "executable": false
         },
         "assets/templates/DESIGN-SYSTEM.md": {
-          "sha256": "afc36512c717a443c7be8dbcfd0483e7331b9a4db5366e2a2b846d129cb5a71c",
+          "sha256": "7494e75c2402834c7c041dda9cb597fb3bfb2a43d53f15a4784cf40f7f449959",
           "executable": false
         },
         "assets/templates/PRODUCT-UX.md": {
-          "sha256": "4559b4e9cfc8f0dde2d7a77901a85f09eb02d3242a7a5edd4b04ff8ad11df546",
+          "sha256": "aa6ce45a0303854cfecd41ebd174b4ed061eabb0dfe9fe51485877ba5008fcb7",
           "executable": false
         },
         "assets/templates/QA-REPORT.md": {
-          "sha256": "21b3c109a134c64cdf7cfe245af253b58fe2b0e604271fe19d14a07183455a47",
+          "sha256": "59701b6dd39ebccf8ffb392ca5d0ec3a2cba29db5eb76f4422b804d6fbe96fd7",
           "executable": false
         },
         "docs/ROADMAP.md": {
-          "sha256": "f2167abad5d8a80b2eaced5d7e27e171cd7cdf38c3ef044e4cfa766129c8f25d",
+          "sha256": "2c66e850b055f25a0125536e41813d34db4d20dbd2aeea04c4ff4ff9402d6ea7",
           "executable": false
         },
         "docs/USAGE.md": {
-          "sha256": "d646be4c95e2e7a0c0fd87e6b265a2525df6615f23fe1e1403766a01116cc043",
+          "sha256": "bc1e40cbcc9e6c6a6da7bdfcfe69131ea7eba87decaff44bd42f925c618debee",
           "executable": false
         },
         "evals/cases.jsonl": {
-          "sha256": "0a8a325c638650de700caa14ccec36520d8c8abde2e775e42058e503bc85ba85",
+          "sha256": "04f28e11a8bb5bc5c44c4c76fae21add2c5d32d37cf86ba0aedc14ecf6539c57",
           "executable": false
         },
         "evals/rubric.md": {
-          "sha256": "60cee026f6aeac86fdd675a9162725586cd05c5db751e0c2f86adc8b3cb40b35",
+          "sha256": "565a4c3f3d63804b65bc2729200474699ca8813fffde9039abc0d188fb6bf9ad",
           "executable": false
         },
         "references/accessibility.md": {
-          "sha256": "fa64afc18b9e56fe5ab5bdae7c66808ff444c9410b3cc3b1f4587b4fdbd738ad",
+          "sha256": "c7e00cd7f1476eb7ec18465214309d02b5ec66663b056275f2b2851c993f6e97",
           "executable": false
         },
         "references/agent-integration.md": {
-          "sha256": "bfe9a35b0441c97f92fee19036a9235d1940d58de114683eca4246afa2731806",
+          "sha256": "ca1f26b0093b83c19c3d80ae18e5580e3a17246b0149c53ede3d72f5194774ac",
           "executable": false
         },
         "references/art-direction.md": {
-          "sha256": "28d56c6fa547da4d8be8ff816dd117d5cc7f1ea9cd3dd7c4f290cac677b57c7b",
+          "sha256": "19878ef1b0181be08f806395e055d77aaf4ed4e5903898bf341b1b16ebf9319a",
           "executable": false
         },
         "references/design-review.md": {
-          "sha256": "1a00d13467c287bc90a62b89cfa7bf309ce0009bdca2b4ea1708f24d625cf4c8",
+          "sha256": "a8ed14d282e0566bf4894ad4442379c40b9d7b9c931ac95399422eba3f18ab7c",
           "executable": false
         },
         "references/design-system.md": {
-          "sha256": "c03c52a8e6f69692e3e99a7d60267182dae07c216fa4a5bae0cb12a243e79d18",
+          "sha256": "6fe72023a8708dfb63fdd851cd3bdbec06fccfef288ea6b5b840c1472799ff3f",
           "executable": false
         },
         "references/frontend-engineering.md": {
-          "sha256": "dadf779f226ec6ce9456da75e52c06832819469d9df6888733540c1e21f1b803",
+          "sha256": "a8f4075d02d58f0ceff50fcd8c9450ede27f3fc2027c2989acadd845fc693763",
           "executable": false
         },
         "references/library-decision-matrix.md": {
-          "sha256": "2f8f8712f5777747003d906a7f1d0e8eb872e67ac92ede33cf1f132ab409cc0e",
+          "sha256": "eccacfa366634d3dd55c806c18283a0264e789f8835f947afa1e0ebfbabcc4f0",
           "executable": false
         },
         "references/motion-effects.md": {
-          "sha256": "50a3b9e1e815591c5c3c4cf3c6533a4475d0d0fb788e1d35f48fc48fe8a8e97a",
+          "sha256": "62426fcf77ac44f5ed6de16fe8b9f9b173087b2653287bf2968967654322a0fe",
           "executable": false
         },
         "references/performance.md": {
-          "sha256": "f8fa788188e9c8a5364ea45cbbab34cf21b080ceab584d0e5d85824bfdc1f603",
+          "sha256": "3777cf0fa5359de16838813f387bbcb3b49fce99ffaa4baf49b0367d71a9d8f5",
           "executable": false
         },
         "references/product-playbooks.md": {
-          "sha256": "55802deeffb8d8e8010771df6865275a91e97ea1d5d64b582d2cdc471d7be915",
+          "sha256": "79e3ab07da2070db7147772cdf49f3d0304520fc24056a7f4abf252ad62f0bb5",
           "executable": false
         },
         "references/qa-verification.md": {
-          "sha256": "e8c1baf0905c11d34a5a4256c9ab74f6182b4d969d2afa2a3e1fbe8187e8f3d4",
+          "sha256": "67033287fcec25e43be2de8c2a8cab305a8d819948a44679063db68d7c759b0a",
           "executable": false
         },
         "references/research-protocol.md": {
-          "sha256": "608e0cb6299aae28b9ce266074eaf8faf2ef34c097371f383011b1858c574e34",
+          "sha256": "25d713025c449e344030994e309ceab6020bfe20da9e9a992bab1c4285320fee",
           "executable": false
         },
         "references/security-privacy.md": {
-          "sha256": "0e9897f6f487d2e5dbda126f3470d8d74f7a7a673b439188384ae92e8ab18447",
+          "sha256": "e4762f910be950c03cc74164607ebb2c0e1a304f6d6d8cbeffff610ce976a69d",
           "executable": false
         },
         "references/source-notes.md": {
-          "sha256": "a810866f54e07caf672d37612215a8c8673dd2a27fb51217e49a1bf500198223",
+          "sha256": "f590ac5bf2fc9b5b4532910db2fc7526250c664172c74739f996335c67822b2c",
           "executable": false
         },
         "references/ux-architecture.md": {
-          "sha256": "c21754f97328d8ec75c939b8956d8dfde1ec3e2ab6aa9c576709acfb98322a90",
+          "sha256": "91671cfd4a9ecd6bf477c8ec6778e6ebf51674efba86c8fd9292abe821c4b0bc",
           "executable": false
         },
         "scripts/inspect_project.py": {
-          "sha256": "76da982f4e4946f4aac2dabbf435fd6790fd67c8ac1883bebb91875129cb26e0",
-          "executable": true
+          "sha256": "7b71240bbb290ec91fcf70ad38b2b16b33792d16c2d05fcc1a9f76aec89988d8",
+          "executable": false
         },
         "scripts/install.sh": {
-          "sha256": "934ebb9b4c96b2ebb4fa6470f83a8ab69f265f4ba0da9466631d082bb052e150",
-          "executable": true
+          "sha256": "d7944375921d85ec8c2b0dcc89cd326617ae888fa645ed46601e731c6a19ef06",
+          "executable": false
         },
         "scripts/validate_skill.py": {
-          "sha256": "d18401a460d4e9274d2380a358056f2b1b09f6d6301f0da3e632a8138bd7c514",
-          "executable": true
+          "sha256": "4a7da2d1b610985b56821a4c4ca67210ff2d6e1bd7b0e2af46ee7b990736eb1a",
+          "executable": false
         },
         "tests/test_skill.py": {
-          "sha256": "aea6a9296330ecc915997c492ffb6e8ada93ad02c93f31b4fd0439ab10cb430e",
+          "sha256": "31d890a2ebc912532bc90658c05ce11aa93a3e555d0feb276a09803ebf327a39",
           "executable": false
         }
       }
