@@ -29,7 +29,7 @@ def production(**changes):
         allowed_hosts="api.example.invalid",
         email_provider="smtp",
         smtp_host="smtp.example.invalid",
-        smtp_from="noreply@example.invalid",
+        smtp_from_email="noreply@example.invalid",
     )
     values.update(changes)
     return Settings(**values)

@@ -6,5 +6,5 @@ from app.core.config import settings
 
 def get_email_service() -> EmailService:
     if settings.email_provider == "smtp":
-        return SMTPEmailService()
+        return SMTPEmailService(settings)
     return FakeEmailService()

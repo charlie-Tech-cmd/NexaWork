@@ -538,7 +538,13 @@ function Workspace({
                     />
                   </Suspense>
                 )}
-                {page === "people" && <Directory call={call} />}{" "}
+                {page === "people" && (
+                  <Directory
+                    call={call}
+                    organizationId={organization.data.id}
+                    canInvite={session.mode === "admin"}
+                  />
+                )}{" "}
                 {page === "structure" && (
                   <Structure call={call} organization={organization.data} />
                 )}{" "}
