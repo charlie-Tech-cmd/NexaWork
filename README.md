@@ -113,9 +113,11 @@ every application replica.
 The root `render.yaml` defines a native Python API, static frontend, private
 PostgreSQL database, and private Redis-compatible Key Value service in Frankfurt.
 It does not use Docker. Connect this repository to Render and deploy the Blueprint
-to create the `NexaWork` staging project. The API's pre-deploy step runs database
-migrations before each release. The staging environment uses simulated email and
-has file uploads disabled; do not use it for production data.
+to create the `NexaWork` staging project. It uses free plans: the API can sleep
+after 15 minutes without traffic, the free database expires after 30 days, and
+Redis-compatible storage is ephemeral. Database migrations run before the single
+API process starts. The staging environment uses simulated email and has file
+uploads disabled; do not use it for production data.
 
 For image-based providers, the container can also serve the built React
 application and the `/api/v1/*` API routes from one web service. `DATABASE_URL`

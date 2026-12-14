@@ -61,7 +61,9 @@ points the browser to the API service. `vite preview` is a local preview only an
 does not provide the development API proxy. Configure restrictive CSP and other
 response security headers in the hosting layer; the frontend needs same-origin
 scripts/styles and API access to the configured backend. Do not expose the
-development server in production.
+development server in production. The current Render staging plan uses free
+services: the API can sleep after inactivity and the free database expires after
+30 days. It is not suitable for production data.
 
 Rollback is removal of the separately hosted frontend bundle; no backend schemas or migrations change.
 

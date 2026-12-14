@@ -7,10 +7,9 @@ projects:
             name: nexawork-api
             runtime: python
             region: frankfurt
-            plan: 0.5c-512mb
+            plan: free
             buildCommand: pip install -r requirements.txt
-            preDeployCommand: python -m alembic upgrade head
-            startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+            startCommand: python -m alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
             healthCheckPath: /ready
             autoDeployTrigger: "off"
             envVars:
@@ -68,14 +67,14 @@ projects:
           - type: keyvalue
             name: nexawork-redis
             region: frankfurt
-            plan: 256mb
+            plan: free
             ipAllowList: []
-            persistenceMode: journal-snapshot
+            persistenceMode: off
 
         databases:
           - name: nexawork-db
             region: frankfurt
-            plan: 0.1c-256mb
+            plan: free
             postgresMajorVersion: "16"
             databaseName: nexawork
             user: nexawork
