@@ -53,9 +53,15 @@ npm audit
 
 The tests cover the HTTP boundary and hierarchy contracts. Browser checks against an isolated fixture API are documented in `../docs/FRONTEND_DELIVERY.md`; they are not evidence of real database integration. The CI workflow runs formatting, tests, build and dependency audit.
 
-## Hosting contract (not deployed)
+## Hosting contract
 
-`npm run build` produces `dist/`. Serve it over HTTPS and reverse-proxy `/api/*` to FastAPI on the same origin. `vite preview` previews static assets only and does not provide the development API proxy. Configure restrictive CSP and other response security headers in the hosting layer; the frontend needs same-origin scripts/styles/connect requests and no third-party resources. Do not expose the development server in production.
+`npm run build` produces `dist/`. The Render Blueprint in the repository root
+hosts this as a static site and deploys FastAPI separately; `VITE_API_BASE_URL`
+points the browser to the API service. `vite preview` is a local preview only and
+does not provide the development API proxy. Configure restrictive CSP and other
+response security headers in the hosting layer; the frontend needs same-origin
+scripts/styles and API access to the configured backend. Do not expose the
+development server in production.
 
 Rollback is removal of the separately hosted frontend bundle; no backend schemas or migrations change.
 

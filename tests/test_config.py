@@ -30,6 +30,7 @@ def make_production_settings(**overrides):
         "jwt_secret_key": "test-production-secret-with-enough-length",
         "db_host": "db.example.com",
         "db_password": "a-strong-database-password",
+        "redis_url": "rediss://redis.example.com:6379/0",
         "password_reset_url": "https://app.example.com/reset-password",
         "cors_origins": "https://app.example.com",
         "allowed_hosts": "app.example.com",
@@ -47,6 +48,41 @@ def test_valid_production_settings_are_accepted():
 
     assert settings.environment == "production"
     assert settings.cors_origin_list == ["https://app.example.com"]
+
+
+def test_database_url_override_supports_managed_postgres_urls():
+    settings = Settings(
+        _env_file=None,
+        jwt_secret_key="test-secret-nexawork",
+        database_url_override="postgres://db-user:db-pass@db.example.com:5432/nexawork",
+    )
+
+    assert settings.database_url.drivername == "postgresql+psycopg"
+    assert settings.database_url.host == "db.example.com"
+    assert settings.database_url.database == "nexawork"
+
+
+def test_invalid_database_url_override_is_not_silently_ignored():
+    settings = Settings(
+        _env_file=None,
+        jwt_secret_key="test-secret-nexawork",
+        database_url_override="mysql://db.example.com/nexawork",
+    )
+
+    with pytest.raises(ValueError, match="DATABASE_URL"):
+        settings.database_url
+
+
+def test_valid_production_database_url_override_is_accepted():
+    settings = make_production_settings(
+        db_host="localhost",
+        db_password="postgres",
+        database_url_override=(
+            "postgresql://db-user:db-pass@db.example.com:5432/nexawork"
+        ),
+    )
+
+    assert settings.database_url.database == "nexawork"
 
 
 def test_production_requires_configured_smtp_delivery():
@@ -100,6 +136,9 @@ def test_production_attachment_storage_root_must_be_absolute():
     ("override", "message"),
     [
         ({"db_host": "localhost"}, "DB_HOST"),
+        ({"redis_url": "redis://localhost:6379/0"}, "REDIS_URL"),
+        ({"redis_url": "http://redis.example.com:6379"}, "REDIS_URL"),
+        ({"redis_url": "redis://redis.example.com:invalid/0"}, "REDIS_URL"),
         ({"db_password": "postgres"}, "DB_PASSWORD"),
         ({"db_password": ""}, "DB_PASSWORD"),
         ({"jwt_secret_key": "change-me"}, "JWT_SECRET_KEY"),

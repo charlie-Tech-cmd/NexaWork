@@ -97,15 +97,32 @@ Planned capabilities include:
 ## Container deployment
 
 Build the API image with `docker build -t nexawork-api .`. The container listens
-on `PORT` (default `8000`), and its health check uses `/ready`, which requires a
-reachable database; `/health` is a liveness check. Supply production settings
-through the deployment platform's secret/configuration mechanism. The image
-excludes local environment files while retaining `.env.example` for reference;
+on `PORT` (default `8000`), and its health check uses `/ready`, which requires
+reachable PostgreSQL and Redis services; `/health` is a liveness check. Supply
+production settings through the deployment platform's secret/configuration
+mechanism. The image excludes local environment files while retaining
+`.env.example` for reference;
 never use that example file as production configuration.
 
 Run `python -m alembic upgrade head` as a release job against the target database
 before switching traffic to a release. Do not run migrations independently in
 every application replica.
+
+## Render staging
+
+The root `render.yaml` defines a native Python API, static frontend, private
+PostgreSQL database, and private Redis-compatible Key Value service in Frankfurt.
+It does not use Docker. Connect this repository to Render and deploy the Blueprint
+to create the `NexaWork` staging project. The API's pre-deploy step runs database
+migrations before each release. The staging environment uses simulated email and
+has file uploads disabled; do not use it for production data.
+
+For image-based providers, the container can also serve the built React
+application and the `/api/v1/*` API routes from one web service. `DATABASE_URL`
+is supported for managed PostgreSQL providers; otherwise set `DB_HOST`, `DB_PORT`,
+`DB_NAME`, `DB_USER`, and `DB_PASSWORD`. Set `REDIS_URL` to the provider Redis
+endpoint. Configure the complete production settings in `.env.example` using the
+deployment platform's secret/configuration mechanism.
 
 ---
 

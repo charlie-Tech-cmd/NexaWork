@@ -1,6 +1,8 @@
-from fastapi import FastAPI
+from pathlib import Path
+
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.core.rate_limit import RateLimitUnavailable
@@ -89,4 +91,43 @@ app.include_router(admin_router)
 app.include_router(roadmap_router)
 app.include_router(search_router)
 app.include_router(realtime_router)
+
+
+FRONTEND_DIST = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+
+
+@app.api_route(
+    "/{full_path:path}",
+    methods=["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    include_in_schema=False,
+)
+async def serve_frontend(full_path: str, request: Request):
+    if full_path == "api" or full_path.startswith("api/"):
+        return JSONResponse(
+            status_code=404,
+            content={"detail": "Not Found"},
+        )
+
+    if request.method not in {"GET", "HEAD"}:
+        return JSONResponse(
+            status_code=405,
+            content={"detail": "Method Not Allowed"},
+            headers={"Allow": "GET, HEAD"},
+        )
+
+    index_file = FRONTEND_DIST / "index.html"
+    if not index_file.is_file():
+        return JSONResponse(
+            status_code=404,
+            content={"detail": "Frontend build not found"},
+        )
+
+    requested_file = (FRONTEND_DIST / full_path).resolve()
+    if (
+        requested_file.is_relative_to(FRONTEND_DIST.resolve())
+        and requested_file.is_file()
+    ):
+        return FileResponse(requested_file)
+
+    return FileResponse(index_file)
 

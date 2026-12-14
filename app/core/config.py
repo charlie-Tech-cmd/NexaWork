@@ -4,7 +4,8 @@ from urllib.parse import urlsplit
 
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from sqlalchemy.engine import URL
+from sqlalchemy.engine import URL, make_url
+from sqlalchemy.exc import ArgumentError
 
 
 class Settings(BaseSettings):
@@ -78,9 +79,28 @@ class Settings(BaseSettings):
     db_name: str = "nexawork"
     db_user: str = "postgres"
     db_password: str = "postgres"
+    database_url_override: str | None = Field(default=None, alias="DATABASE_URL")
 
     @property
     def database_url(self) -> URL:
+        if self.database_url_override:
+            raw_url = self.database_url_override.strip()
+            if raw_url.startswith("postgres://"):
+                raw_url = "postgresql://" + raw_url[len("postgres://"):]
+            parsed_url = make_url(raw_url)
+            if parsed_url.drivername not in {
+                "postgresql",
+                "postgresql+psycopg",
+            }:
+                raise ValueError(
+                    "DATABASE_URL must use a supported PostgreSQL driver"
+                )
+            if parsed_url.drivername == "postgresql":
+                parsed_url = parsed_url.set(
+                    drivername="postgresql+psycopg",
+                )
+            return parsed_url
+
         return URL.create(
             "postgresql+psycopg",
             username=self.db_user,
@@ -144,7 +164,36 @@ class Settings(BaseSettings):
         ):
             errors.append("STORAGE_LOCAL_ROOT must be an absolute path in production")
 
-        if self.db_host.strip().lower() in {
+        if self.database_url_override:
+            try:
+                override_url = self.database_url_override.strip()
+                if override_url.startswith("postgres://"):
+                    override_url = "postgresql://" + override_url[len("postgres://"):]
+                parsed_database_url = make_url(override_url)
+                database_url_valid = (
+                    parsed_database_url.drivername in {"postgresql", "postgresql+psycopg"}
+                    and bool(parsed_database_url.host)
+                    and bool(parsed_database_url.database)
+                    and bool(parsed_database_url.password)
+                )
+                parsed_database_url.port
+            except (ArgumentError, TypeError, ValueError):
+                database_url_valid = False
+                parsed_database_url = None
+
+            if not database_url_valid:
+                errors.append(
+                    "DATABASE_URL must be a valid PostgreSQL URL with host, database and password"
+                )
+            elif parsed_database_url.host.strip().lower() in {
+                "localhost",
+                "127.0.0.1",
+                "::1",
+            }:
+                errors.append(
+                    "DATABASE_URL must not point to localhost in production"
+                )
+        elif self.db_host.strip().lower() in {
             "localhost",
             "127.0.0.1",
             "::1",
@@ -153,14 +202,38 @@ class Settings(BaseSettings):
                 "DB_HOST must not point to localhost in production"
             )
 
-        if self.db_password.strip().lower() in {
-            "",
-            "postgres",
-            "change-me",
+        try:
+            parsed_redis_url = urlsplit(self.redis_url.strip())
+            redis_url_valid = (
+                parsed_redis_url.scheme.lower() in {"redis", "rediss"}
+                and bool(parsed_redis_url.hostname)
+            )
+            parsed_redis_url.port
+        except ValueError:
+            redis_url_valid = False
+
+        if not redis_url_valid:
+            errors.append(
+                "REDIS_URL must be a valid redis:// or rediss:// URL in production"
+            )
+        elif parsed_redis_url.hostname.strip().lower() in {
+            "localhost",
+            "127.0.0.1",
+            "::1",
         }:
             errors.append(
-                "DB_PASSWORD must be explicitly configured in production"
+                "REDIS_URL must not point to localhost in production"
             )
+
+        if not self.database_url_override:
+            if self.db_password.strip().lower() in {
+                "",
+                "postgres",
+                "change-me",
+            }:
+                errors.append(
+                    "DB_PASSWORD must be explicitly configured in production"
+                )
 
         if self.jwt_secret_key.strip().lower() in {
             "",
@@ -235,6 +308,7 @@ class Settings(BaseSettings):
         env_file=".env",
         env_file_encoding="utf-8",
         case_sensitive=False,
+        populate_by_name=True,
     )
 
 

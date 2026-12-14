@@ -1,4 +1,7 @@
 export type RecordData = { id: number; [key: string]: unknown };
+export const API_V1_BASE_URL =
+  import.meta.env?.VITE_API_BASE_URL?.replace(/\/+$/, "") || "/api/v1";
+
 export type Session = {
   token: string;
   name: string;
@@ -80,7 +83,7 @@ export async function request(
     throw new ApiError("Invalid request path.");
   let response: Response;
   try {
-    response = await fetch(`/api/v1${path}`, {
+    response = await fetch(`${API_V1_BASE_URL}${path}`, {
       method,
       headers: {
         ...(token ? { Authorization: `Bearer ${token}` } : {}),

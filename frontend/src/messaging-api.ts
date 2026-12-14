@@ -1,4 +1,4 @@
-import { ApiError, request } from "./api.ts";
+import { API_V1_BASE_URL, ApiError, request } from "./api.ts";
 export type Person = { id: number; full_name: string };
 export type Conversation = {
   id: number;
@@ -153,7 +153,7 @@ export function createMessagingApi(token: string, expired: () => void) {
   ): Promise<Response> {
     let response: Response;
     try {
-      response = await fetch(`/api/v1/messaging${path}`, {
+      response = await fetch(`${API_V1_BASE_URL}/messaging${path}`, {
         ...init,
         headers: { ...init.headers, Authorization: `Bearer ${token}` },
         credentials: "omit",

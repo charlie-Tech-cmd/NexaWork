@@ -24,6 +24,7 @@ def production(**changes):
         jwt_secret_key="test-only-secret-with-over-thirty-two-bytes",
         db_host="db.example.invalid",
         db_password="test-only-password",
+        redis_url="rediss://redis.example.invalid:6379/0",
         password_reset_url="https://app.example.invalid/reset",
         cors_origins="https://app.example.invalid",
         allowed_hosts="api.example.invalid",
