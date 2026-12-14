@@ -88,11 +88,11 @@ p {
   font-weight: 600;
 }
 .primary {
-  background: var(--action);
+  background: var(--action-solid);
   color: var(--inverse);
 }
 .primary:hover {
-  background: var(--action-hover);
+  background: var(--action-solid-hover);
 }
 .secondary {
   background: var(--surface);
@@ -101,6 +101,19 @@ p {
 }
 .secondary:hover {
   background: var(--canvas);
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
 }
 .text-button,
 .auth-links button {
@@ -237,6 +250,17 @@ input::placeholder {
   box-shadow: var(--shadow-card);
 }
 .onboarding-card > .wordmark {
+  margin-bottom: 0;
+}
+.onboarding-card-header,
+.auth-card-actions,
+.landing-not-found-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.onboarding-card-header {
   margin-bottom: 36px;
 }
 .onboarding-card > .notice {
@@ -451,7 +475,7 @@ input::placeholder {
   line-height: 1;
 }
 .sidebar nav button[aria-current] {
-  background: var(--action);
+  background: var(--action-solid);
   color: var(--inverse);
   font-weight: 650;
 }
@@ -1120,9 +1144,11 @@ dd {
 }
 .auth-home-link {
   display: inline-block;
-  margin-bottom: 28px;
   font-size: 13px;
   color: var(--action);
+}
+.auth-card-actions {
+  margin-bottom: 28px;
 }
 .auth-home-link:hover {
   color: var(--action-hover);
@@ -1478,6 +1504,9 @@ select:hover {
     padding: 18px 15px;
     gap: 10px;
   }
+  .topbar .theme-toggle span {
+    display: none;
+  }
   .role-row .structure-icon {
     display: none;
   }
@@ -1490,6 +1519,11 @@ select:hover {
   }
   .structure-grid {
     padding: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .onboarding-card-header .theme-toggle span {
+    display: none;
   }
 }
 @media (max-height: 760px) {

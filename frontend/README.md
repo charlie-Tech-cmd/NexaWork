@@ -28,6 +28,7 @@ Sign in as a member, organization administrator, or with an employee ID. New org
 - Direct/group conversations, paged history, per-member seen status, replies that link back to and highlight the original message, private file attachments and a conversation-scoped Files view. Seen status updates while the conversation is open; delivery remains poll-based, not real-time. The Files navigation and conversation tab follow the authenticated backend policy. The development `.env.example` enables uploads to private local storage using the explicitly unscanned development-only mode; use synthetic files only. Production uploads still require persistent private storage, ClamAV and rate limits. See [setup and release gates](../docs/MESSAGING_FILES_SETUP.md).
 - Public and private collaboration channels with public joining, moderator-managed private invitations and membership, channel messages/replies, and the existing file-sharing policy.
 - Organization-wide company announcements. Active organization members can read the feed; publishing is controlled by the `ANNOUNCEMENT_CREATE` organization role permission.
+- Light and dark themes that follow the device preference until changed and remember the selected theme in the browser.
 - Loading, empty, validation, permission-denied, network failure, retry and session-expiry states.
 
 Channel search, channel notifications and real-time delivery are not included yet. Audio/video meetings and the AI workplace assistant remain planned. This frontend also does not include employee-record administration, role/permission assignment, account deactivation, super-admin operations, hierarchy editing, or presence. These remain explicit follow-on workflows, not inactive controls pretending to work. The broken admin dashboard aggregate endpoint is not used.
@@ -36,7 +37,7 @@ Channel search, channel notifications and real-time delivery are not included ye
 
 Authorization remains enforced by FastAPI. Channel creation and announcement publishing follow backend-reported capabilities and server-side role permissions; channel membership and message access are checked by the API. Administrator sign-in uses its separate endpoint. UI mode does not grant access.
 
-Bearer tokens exist only in React memory, never localStorage, sessionStorage, URLs or logs. Requests omit cookies, reject redirects and time out after 20 seconds. Navigating away cancels list requests. Changed resource identifiers hide old records before new results arrive. Mutations are not automatically retried. There are no remote fonts, analytics or third-party assets. Text is escaped by React.
+Bearer tokens exist only in React memory, never localStorage, sessionStorage, URLs or logs. The non-sensitive theme preference alone is stored in localStorage. Requests omit cookies, reject redirects and time out after 20 seconds. Navigating away cancels list requests. Changed resource identifiers hide old records before new results arrive. Mutations are not automatically retried. There are no remote fonts, analytics or third-party assets. Text is escaped by React.
 
 The session-token statement above concerns authenticated API access. Invitation tokens are single-use, expiring acceptance links returned to the authorized inviter so they can be shared securely while local email delivery is simulated.
 

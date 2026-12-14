@@ -1,5 +1,6 @@
 import { Wordmark } from "./Wordmark";
 import { Icon, type IconName } from "./Icon";
+import { ThemeToggle } from "./ThemeProvider";
 import Landing from "./landing/Landing";
 import { publicView, resetTokenFromSearch } from "./landing/content";
 import {
@@ -454,6 +455,7 @@ function Workspace({
                 navigate("overview");
               }}
             />
+            <ThemeToggle />
             <span className="session-label">
               {session.mode === "admin"
                 ? "Admin workspace"
@@ -636,7 +638,10 @@ export default function App() {
   if (view === "not-found")
     return (
       <main className="landing-not-found">
-        <Wordmark />
+        <div className="landing-not-found-actions">
+          <Wordmark />
+          <ThemeToggle />
+        </div>
         <h1>Page not found.</h1>
         <p>This page is not part of your workspace.</p>
         <a href="/">Back to NexaWork</a>

@@ -12,6 +12,7 @@ import { Icon } from "./Icon";
 import { DataForm, Empty, ErrorState, PageHeading, type Field } from "./ui";
 import { useResource } from "./useResource";
 import { Wordmark } from "./Wordmark";
+import { ThemeToggle } from "./ThemeProvider";
 
 type PublicMode = "register" | "accept" | "verify";
 type RegistrationBranch = {
@@ -253,7 +254,10 @@ export function PublicOnboarding({
   return (
     <main className="onboarding-page">
       <div className="onboarding-card">
-        <Wordmark />
+        <div className="onboarding-card-header">
+          <Wordmark />
+          <ThemeToggle />
+        </div>
         <p className="eyebrow">EMPLOYEE ONBOARDING</p>
         <h1>{title}</h1>
         <p className="muted">

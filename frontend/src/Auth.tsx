@@ -1,4 +1,5 @@
 import { Wordmark } from "./Wordmark";
+import { ThemeToggle } from "./ThemeProvider";
 import { useState } from "react";
 import { request, loginSession, type Session } from "./api";
 import { DataForm, type Field } from "./ui";
@@ -135,9 +136,12 @@ export function Auth({
       </section>
       <section className="auth-panel">
         <div className="auth-card">
-          <a className="auth-home-link" href="/">
-            ← Back to NexaWork
-          </a>
+          <div className="auth-card-actions">
+            <a className="auth-home-link" href="/">
+              ← Back to NexaWork
+            </a>
+            <ThemeToggle />
+          </div>
           <p className="eyebrow">YOUR NEXAWORK WORKSPACE</p>
           <h1>{title}</h1>
           <p className="muted">

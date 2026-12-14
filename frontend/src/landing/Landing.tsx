@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "../Wordmark";
 import { Icon } from "../Icon";
+import { ThemeToggle } from "../ThemeProvider";
 import { navigation, features } from "./content";
 import { DemoConversation } from "./DemoConversation";
 import "./landing.css";
@@ -91,6 +92,7 @@ function Navigation() {
             </a>
           ))}
           <div className="landing-nav-actions">
+            <ThemeToggle />
             <a href="/sign-in" className="landing-sign-in">
               Sign in
             </a>
