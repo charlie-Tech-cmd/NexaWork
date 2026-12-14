@@ -31,7 +31,7 @@ projects:
               - key: CORS_ORIGINS
                 value: https://nexawork-web.onrender.com
               - key: ALLOWED_HOSTS
-                value: nexawork-api.onrender.com
+                value: nexawork-api-sprf.onrender.com
               - key: PASSWORD_RESET_URL
                 value: https://nexawork-web.onrender.com/reset-password
               - key: EMAIL_PROVIDER
@@ -48,7 +48,7 @@ projects:
             autoDeployTrigger: "off"
             envVars:
               - key: VITE_API_BASE_URL
-                value: https://nexawork-api.onrender.com/api/v1
+                value: https://nexawork-api-sprf.onrender.com/api/v1
             routes:
               - type: rewrite
                 source: /*
